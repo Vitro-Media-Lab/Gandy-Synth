@@ -14,13 +14,13 @@ export function ParamEdge({
   id,
   sourceX, sourceY, sourcePosition,
   targetX, targetY, targetPosition,
-  sourceHandle,
+  sourceHandleId,
   data,
 }: EdgeProps) {
   const updateEdgeData = useMachineStore((s) => s.updateEdgeData)
 
   // param → param: both handles start with 'p:' — just sync the value, no component needed
-  const isValueSync = sourceHandle?.startsWith('p:') ?? false
+  const isValueSync = sourceHandleId?.startsWith('p:') ?? false
   const component = (data?.component as Component) ?? 'mag'
 
   const [edgePath, labelX, labelY] = getBezierPath({

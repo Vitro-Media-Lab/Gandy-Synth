@@ -240,7 +240,7 @@ export const useMachineStore = create<MachineStore>((set, get) => ({
         edges: p.edges,
         ...(p.maxT  != null ? { maxT:  p.maxT  } : {}),
         ...(p.steps != null ? { steps: p.steps } : {}),
-        fullPath: [], previewPath: [],
+        fullPaths: [], previewPaths: [],
       })
     } catch (e) {
       console.error('Failed to load preset:', e)
